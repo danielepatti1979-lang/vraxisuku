@@ -1,5 +1,5 @@
 {
-  "name": "baileys",
+  "name": "@vraxisuku/baileys",
   "type": "module",
   "version": "7.2.1",
   "description": "A WebSockets library for interacting with WhatsApp Web",
@@ -7,14 +7,14 @@
     "whatsapp",
     "automation"
   ],
-  "homepage": "https://github.com/WhiskeySockets/Baileys/",
+  "homepage": "https://github.com/vraxisuku/Baileys/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/WhiskeySockets/Baileys.git",
+    "url": "git+https://github.com/vraxisuku/Baileys.git",
     "directory": "packages/baileys"
   },
   "license": "MIT",
-  "author": "Rajeh Taher",
+  "author": "vraxisuku",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
   "files": [
