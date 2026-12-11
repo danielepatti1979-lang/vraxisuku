@@ -480,6 +480,26 @@ export const generateWAMessageContent = async (
 		m.interactiveMessage = await buildInteractiveMessage(message.interactive, prepareInteractiveMedia, options.logger)
 	} else if (hasNonNullishProperty(message, 'replyButtons')) {
 		m.buttonsMessage = await buildButtonsMessage(message.replyButtons, prepareInteractiveMedia)
+	} else if (
+		'buttons' in message &&
+		Array.isArray((message as any).buttons) &&
+		(message as any).buttons.length > 0
+	) {
+		const rawMsg = message as any
+		const header = rawMsg.image
+			? { image: rawMsg.image }
+			: rawMsg.video
+				? { video: rawMsg.video }
+				: undefined
+		m.buttonsMessage = await buildButtonsMessage(
+			{
+				body: rawMsg.caption || rawMsg.text || '',
+				footer: rawMsg.footer,
+				buttons: rawMsg.buttons,
+				header
+			} as any,
+			prepareInteractiveMedia
+		)
 	} else if (hasNonNullishProperty(message, 'template')) {
 		m.templateMessage = await buildTemplateMessage(message.template, prepareInteractiveMedia)
 	} else if (hasNonNullishProperty(message, 'list')) {
